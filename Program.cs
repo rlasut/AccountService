@@ -10,7 +10,38 @@ builder.Services.AddDbContext<AccountServiceDbContext>(options =>
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
+
 var app = builder.Build();
+
+var logPath = Path.Combine(AppContext.BaseDirectory, "AccountService.log");
+
+app.Use(async (context, next) =>
+{
+    var traceId = context.Request.Headers["X-Trace-Id"].FirstOrDefault();
+    if (string.IsNullOrWhiteSpace(traceId))
+    {
+        traceId = Guid.NewGuid().ToString("N");
+    }
+
+    context.TraceIdentifier = traceId;
+    context.Request.Headers["X-Trace-Id"] = traceId;
+    context.Response.Headers["X-Trace-Id"] = traceId;
+    context.Items["TraceId"] = traceId;
+
+    var logEntry = $"{DateTimeOffset.UtcNow:O} | TraceId={traceId} | Method={context.Request.Method} | Path={context.Request.Path}{Environment.NewLine}";
+    await File.AppendAllTextAsync(logPath, logEntry);
+
+    await next();
+});
 
 if (app.Environment.IsDevelopment())
 {
@@ -22,7 +53,7 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-app.UseHttpsRedirection();
+app.UseCors();
 
 app.MapAccountEndpoints();
 

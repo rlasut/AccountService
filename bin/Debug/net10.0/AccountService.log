@@ -1,0 +1,9 @@
+2026-07-20T03:08:25.9203875+00:00 | TraceId=794b7cd2569e43bdb0002dc73747253e | Method=GET | Path=/health
+2026-07-20T03:08:55.1038064+00:00 | TraceId=b2e8c45ada614f86ac50bb301c18446c | Method=POST | Path=/accounts/acct-100/transactions
+2026-07-20T03:14:23.8953376+00:00 | TraceId=8a484a76f7914368913e2220d84b01f7 | Method=POST | Path=/accounts/acct-100/transactions
+2026-07-20T03:19:56.0387017+00:00 | TraceId=d54fa43ffcd6413da77ca5554d673dde | Method=GET | Path=/health
+2026-07-20T03:30:56.1830655+00:00 | TraceId=949af56bd7274527b4e4e52fb6b7f5d1 | Method=GET | Path=/health
+2026-07-20T03:31:02.4395967+00:00 | TraceId=94a0d05a067840ceb0b974b81ee9f06c | Method=GET | Path=/accounts/acct-100/balance
+2026-07-20T03:31:11.8535515+00:00 | TraceId=f21e818a134e4c2381e04dcaf7159338 | Method=POST | Path=/accounts/acct-100/transactions
+2026-07-20T03:31:20.1557886+00:00 | TraceId=c0c644c36ffc4380876fe27fcd34f7c2 | Method=GET | Path=/accounts/acct-100/balance
+2026-07-20T03:31:31.7211785+00:00 | TraceId=222a8b12464e4114917771c1bcb524f7 | Method=GET | Path=/accounts/acct-100
